@@ -1,0 +1,77 @@
+pushd $IMG_OUT_DIR
+
+DEVICE_VERSION_FILE=./hw-release
+if [[ -a $DEVICE_VERSION_FILE ]]; then
+  source $DEVICE_VERSION_FILE
+  DEVICE_ID=-${MER_HA_DEVICE// /_}-$VERSION_ID
+fi
+source ./os-release
+RELEASENAME=${NAME// /_}-$VERSION_ID$DEVICE_ID
+
+# Shrink an ext4 image to its content and report its size
+resizeloop() {
+  local IMG=$1
+  local LOOP=$(/sbin/losetup -f)
+  /sbin/losetup $LOOP $IMG
+  /sbin/e2fsck -f -y $LOOP
+  local BLOCKCOUNT=$(/sbin/dumpe2fs -h $LOOP 2>&1 | grep "Block count:" | grep -o -E '[0-9]+')
+  local FREEBLOCKS=$(/sbin/dumpe2fs -h $LOOP 2>&1 | grep "Free blocks:" | grep -o -E '[0-9]+')
+  BLOCKSIZE=$(/sbin/dumpe2fs -h $LOOP 2>&1 | grep "Block size:" | grep -o -E '[0-9]+')
+  local IMAGEBLOCKS=$(/usr/bin/expr $BLOCKCOUNT - $FREEBLOCKS)
+  local IMAGESECTORS=$(/usr/bin/expr $IMAGEBLOCKS \* $BLOCKSIZE / 512)
+  /sbin/resize2fs $LOOP ${IMAGESECTORS}s -f
+  IMGBLOCKS=$(/sbin/dumpe2fs -h $LOOP 2>&1 | grep "Block count:" | grep -o -E '[0-9]+')
+  IMGSIZE=$(/usr/bin/expr $IMGBLOCKS \* $BLOCKSIZE)
+  IMGSECTORS=$(/usr/bin/expr $IMGBLOCKS \* $BLOCKSIZE / 512)
+  /sbin/losetup -d $LOOP
+}
+
+resizeloop root.img
+ROOTSIZE=$IMGSIZE; ROOTBLOCKS=$IMGBLOCKS; ROOTSECTORS=$IMGSECTORS
+resizeloop home.img
+HOMESIZE=$IMGSIZE; HOMEBLOCKS=$IMGBLOCKS; HOMESECTORS=$IMGSECTORS
+
+# The userdata image only has to hold root and home. The initrd grows it to the partition on first boot.
+USERDATA_SECTORS=$(/usr/bin/expr $ROOTSECTORS + $HOMESECTORS + 200000)
+dd if=/dev/zero bs=512 count=0 of=userdata.img seek=$USERDATA_SECTORS
+DATA_LOOP=$(/sbin/losetup -f --show userdata.img)
+
+/usr/sbin/pvcreate $DATA_LOOP
+/usr/sbin/vgcreate sailfish $DATA_LOOP
+/usr/sbin/lvcreate -L ${ROOTSIZE}B --name root sailfish $DATA_LOOP
+/usr/sbin/lvcreate -L ${HOMESIZE}B --name home sailfish $DATA_LOOP
+/bin/sync
+/usr/sbin/vgchange -a y sailfish
+dd if=root.img bs=$BLOCKSIZE count=$ROOTBLOCKS of=/dev/sailfish/root
+dd if=home.img bs=$BLOCKSIZE count=$HOMEBLOCKS of=/dev/sailfish/home
+/bin/sync
+/usr/sbin/vgchange -a n sailfish
+/sbin/losetup -d $DATA_LOOP
+rm home.img root.img
+
+/usr/bin/img2simg userdata.img sailfish-userdata.img
+rm userdata.img
+
+cat > flash.sh <<'EOF_FLASH'
+#!/bin/bash
+set -e
+cd "$(dirname "$0")"
+# The Pro1-X has an A/B bootloader (ABL): flash slot a and make it active.
+# Never touches persist, modemst1/2 or fsg (calibration and modem state).
+product=$(fastboot getvar product 2>&1 | sed -n 's/^product: *//p')
+[ "$product" = bengal ] || { echo "not an SM6115 (bengal) phone in fastboot"; exit 1; }
+fastboot flash boot_a hybris-boot.img
+fastboot erase userdata
+fastboot flash userdata sailfish-userdata.img
+fastboot --set-active=a
+EOF_FLASH
+chmod 755 flash.sh
+
+mkdir -p ${RELEASENAME}
+mv *.img* *-release flash.sh ${RELEASENAME}/
+cd ${RELEASENAME}
+md5sum * > md5.lst
+cd ..
+zip -r ${RELEASENAME}.zip $RELEASENAME
+rm -r ${RELEASENAME}
+popd

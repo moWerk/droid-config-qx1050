@@ -1,0 +1,9 @@
+# The device lock's encrypted store (jolla-devicelock-daemon-encsfa) must exist in the image,
+# owned by the disk group, or setting a lock code fails with "authentication unavailable".
+f=/usr/share/lipstick/devicelock/.sfa_lock.enc
+if [ ! -f $f ]; then
+  mkdir -p /usr/share/lipstick/devicelock
+  dd if=/dev/zero of=$f bs=4096 count=1 2>/dev/null
+  chown root:disk $f
+  chmod 0060 $f
+fi

@@ -1,0 +1,45 @@
+/usr/bin/droid/droid-hal-startup.sh
+/usr/lib/systemd/system/droid-hal-init.service
+/usr/lib/systemd/system/droid-late-start.service
+/usr/lib/systemd/system/graphical.target.wants/droid-late-start.service
+/etc/usb-moded/dyn-modes/mtp_mode-droid.ini
+/etc/ofono/binder.conf
+/etc/ofono/binder.d/dual-sim.conf
+# hybris pieces of the template's common sparse that act on a native port:
+# lipstick would run /usr/sbin/dummy_compositor (not installed) before starting
+/usr/lib/systemd/user/lipstick.service.d/50-compositor.conf
+/usr/lib/systemd/user/jolla-actdead-charging.service.d/50-compositor.conf
+/usr/lib/systemd/user/jolla-startupwizard-pre-user-session.service.d/50-compositor.conf
+# module-droid-card (PulseAudio runs arm_qx1050_default.pa instead)
+/etc/pulse/default_sailfish.pa.d/droid.pa
+# hybris sensor adaptors (the SSC adaptors are configured in sensord.conf.d)
+/etc/sensorfw/primaryuse.conf
+# locks the screen rotation angle at 0 (the keyboard slide rotates to landscape)
+/etc/dconf/db/vendor.d/screen-rotation.txt
+/etc/dconf/db/vendor.d/locks/screen-rotation.txt
+# Android memory reclaim and droid-hal-init leftovers
+/usr/bin/droid/droid-reclaim-memory.sh
+/usr/lib/systemd/system/droid-reclaim-memory.service
+/usr/lib/systemd/system/droid-reclaim-memory.timer
+/usr/lib/systemd/system/timers.target.wants/droid-reclaim-memory.timer
+/usr/lib/systemd/system/graphical.target.wants/droid-hal-init.service
+/usr/lib/systemd/system/actdead.target.wants/droid-hal-init.service
+/usr/lib/tmpfiles.d/droid-hal.conf
+# links into the Android /system partition, which a native port does not have
+/etc/acdbdata
+/etc/audio_platform_info.xml
+/etc/gps.conf
+/etc/izat.conf
+/etc/lowi.conf
+/etc/media_codecs.xml
+/etc/media_codecs_ffmpeg.xml
+/etc/media_codecs_google_audio.xml
+/etc/media_codecs_google_telephony.xml
+/etc/media_codecs_google_video.xml
+/etc/media_codecs_performance.xml
+/etc/media_profiles.xml
+/etc/mixer_paths.xml
+/etc/sap.conf
+/etc/sec_config
+/etc/xtra_root_cert.pem
+/etc/xtwifi.conf
