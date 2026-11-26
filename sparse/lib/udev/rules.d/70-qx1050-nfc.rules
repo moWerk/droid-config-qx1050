@@ -1,0 +1,4 @@
+# NFC (PN557, nfcd nxp_i2c plugin): the controller's I2C bus and the TLMM GPIO chip for group nfc,
+# under stable names (bus and gpiochip numbers follow probe order).
+SUBSYSTEM=="i2c-dev", KERNELS=="4a84000.i2c", GROUP="nfc", MODE="0660", SYMLINK+="nfc-i2c"
+SUBSYSTEM=="gpio", KERNEL=="gpiochip*", DEVPATH=="*/500000.pinctrl/*", GROUP="nfc", MODE="0660", SYMLINK+="nfc-gpiochip"

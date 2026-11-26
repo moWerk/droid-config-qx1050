@@ -1,0 +1,5 @@
+# nfcd runs as user nfc, which no package creates on a native port (hybris adaptations get it
+# from the Android ids); nfcd's files were installed before it existed, so fix their owner.
+getent group nfc >/dev/null || groupadd -r -g 1027 nfc
+getent passwd nfc >/dev/null || useradd -r -u 1027 -g nfc -d / -s /sbin/nologin nfc
+[ -d /var/lib/nfcd ] && chown -R nfc:nfc /var/lib/nfcd
