@@ -1,237 +1,112 @@
-
 type: package
 match_type: glob
 case_sensitive: on
 solvable_name: alsa-ucm-conf
 
+type: package
+match_type: glob
+case_sensitive: on
+solvable_name: connman*
 
 type: package
 match_type: glob
 case_sensitive: on
 solvable_name: ell
 
-
 type: package
 match_type: glob
 case_sensitive: on
 solvable_name: gstreamer1.0-plugins-good
-
 
 type: package
 match_type: glob
 case_sensitive: on
 solvable_name: hexagonrpc
 
-
-type: package
-match_type: glob
-case_sensitive: on
-solvable_name: libcamera
-
-
 type: package
 match_type: glob
 case_sensitive: on
 solvable_name: libcamera*
-
-
-type: package
-match_type: glob
-case_sensitive: on
-solvable_name: libcamera-tools
-
 
 type: package
 match_type: glob
 case_sensitive: on
 solvable_name: libevent
 
-
-type: package
-match_type: glob
-case_sensitive: on
-solvable_name: libqmi
-
-
 type: package
 match_type: glob
 case_sensitive: on
 solvable_name: libqmi*
-
-
-type: package
-match_type: glob
-case_sensitive: on
-solvable_name: libqmi-utils
-
 
 type: package
 match_type: glob
 case_sensitive: on
 solvable_name: libqrtr-glib
 
-
-type: package
-match_type: glob
-case_sensitive: on
-solvable_name: libssc
-
-
 type: package
 match_type: glob
 case_sensitive: on
 solvable_name: libssc*
-
-
-type: package
-match_type: glob
-case_sensitive: on
-solvable_name: libssc-tools
-
 
 type: package
 match_type: glob
 case_sensitive: on
 solvable_name: mce-plugin-libhybris
 
-
 type: package
 match_type: glob
 case_sensitive: on
 solvable_name: mesa-*
-
-
-type: package
-match_type: glob
-case_sensitive: on
-solvable_name: mesa-dri-drivers
-
-
-type: package
-match_type: glob
-case_sensitive: on
-solvable_name: mesa-libEGL
-
-
-type: package
-match_type: glob
-case_sensitive: on
-solvable_name: mesa-libGLESv2
-
-
-type: package
-match_type: glob
-case_sensitive: on
-solvable_name: mesa-libgbm
-
-
-type: package
-match_type: glob
-case_sensitive: on
-solvable_name: ofono
-
 
 type: package
 match_type: glob
 case_sensitive: on
 solvable_name: ofono*
 
-
 type: package
 match_type: glob
 case_sensitive: on
 solvable_name: protobuf-c
-
-
-type: package
-match_type: glob
-case_sensitive: on
-solvable_name: pulseaudio
-
 
 type: package
 match_type: glob
 case_sensitive: on
 solvable_name: pulseaudio*
 
-
 type: package
 match_type: glob
 case_sensitive: on
 solvable_name: qrtr
-
 
 type: package
 match_type: glob
 case_sensitive: on
 solvable_name: qt5-qtdeclarative-import-multimedia
 
-
-type: package
-match_type: glob
-case_sensitive: on
-solvable_name: qt5-qtmultimedia
-
-
 type: package
 match_type: glob
 case_sensitive: on
 solvable_name: qt5-qtmultimedia*
-
-
-type: package
-match_type: glob
-case_sensitive: on
-solvable_name: qt5-qtmultimedia-gsttools
-
-
-type: package
-match_type: glob
-case_sensitive: on
-solvable_name: qt5-qtmultimedia-plugin-audio-pulseaudio
-
-
-type: package
-match_type: glob
-case_sensitive: on
-solvable_name: qt5-qtmultimedia-plugin-mediaservice-gstcamerabin
-
-
-type: package
-match_type: glob
-case_sensitive: on
-solvable_name: qt5-qtmultimedia-plugin-mediaservice-gstmediaplayer
-
-
-type: package
-match_type: glob
-case_sensitive: on
-solvable_name: qt5-qtmultimedia-plugin-resourcepolicy-resourceqt
-
 
 type: package
 match_type: glob
 case_sensitive: on
 solvable_name: rmtfs
 
-
 type: package
 match_type: glob
 case_sensitive: on
 solvable_name: spirv-tools-libs
-
 
 type: package
 match_type: glob
 case_sensitive: on
 solvable_name: tqftpserv
 
-
 type: package
 match_type: glob
 case_sensitive: on
 solvable_name: wayland
-
 
 type: package
 match_type: glob
