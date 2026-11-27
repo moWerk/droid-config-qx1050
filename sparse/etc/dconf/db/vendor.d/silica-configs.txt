@@ -7,4 +7,5 @@ theme_icon_subdir='z1.5'
 # Hardware keyboard: German QWERTZ keycaps, Fn legends on level 3
 # (usr/share/X11/xkb/symbols/fxtec_vndr/pro1x includes de(nodeadkeys)).
 layout='fxtec_vndr/pro1x'
-variant='de'
+# No variant: 'de' is the default section of fxtec_vndr/pro1x, and Settings > Text input
+# writes only the layout key, so a vendor variant broke every other pick (gb(de) does not exist).
