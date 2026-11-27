@@ -4,9 +4,11 @@ After=connman.service
 Wants=connman.service
 
 [Service]
-Type=oneshot
+# simple, not oneshot: the script waits up to 180 s for wlan0 (which only appears after the
+# unlock), and as a oneshot it held multi-user.target, and the boot-success mark behind it,
+# for minutes. The cycle itself is unchanged.
+Type=simple
 ExecStart=/usr/bin/droid/qx1050-wifi-cycle.sh
-TimeoutStartSec=240
 
 [Install]
 WantedBy=multi-user.target

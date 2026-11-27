@@ -43,3 +43,4 @@
 /etc/sec_config
 /etc/xtra_root_cert.pem
 /etc/xtwifi.conf
+/lib/udev/rules.d/998-droid-system.rules
