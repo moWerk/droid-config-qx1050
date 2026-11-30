@@ -45,3 +45,4 @@
 /etc/xtwifi.conf
 /lib/udev/rules.d/998-droid-system.rules
 /var/lib/environment/ofono/noplugin.conf
+/var/lib/environment/nemo/60-multimedia.conf
