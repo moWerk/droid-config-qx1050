@@ -44,3 +44,4 @@
 /etc/xtra_root_cert.pem
 /etc/xtwifi.conf
 /lib/udev/rules.d/998-droid-system.rules
+/var/lib/environment/ofono/noplugin.conf
