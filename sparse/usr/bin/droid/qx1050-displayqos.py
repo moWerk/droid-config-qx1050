@@ -13,10 +13,17 @@ kgsl 422 us while the GPU is awake).
 This follows mce's display state (com.nokia.mce.signal display_status_ind: on, dimmed, off)
 and writes /sys/devices/system/cpu/cpuN/power/pm_qos_resume_latency_us for the little cores:
 LATENCY_US while on or dimmed, "0" (= no constraint; "n/a" would mean 0 us!) while off and on exit.
+
+It also turns Wi-Fi power save off while the display is on (DISPLAYQOS_WIFI_PS=1, the default):
+measured 2026-12-01 on 2.4 GHz, the round trip to the router was 18.3 ms with power save and
+2.1 ms without, which makes everything interactive feel sluggish. With the display off power
+save is on again, so sleep is not affected.
 """
 import os, signal, subprocess, sys
 CPUS = [c for c in os.environ.get("DISPLAYQOS_CPUS", "0,1,2,3").split(",") if c != ""]
 LATENCY = os.environ.get("DISPLAYQOS_LATENCY_US", "600")
+WIFI_PS = os.environ.get("DISPLAYQOS_WIFI_PS", "1") == "1"
+WIFI_IF = os.environ.get("DISPLAYQOS_WIFI_IF", "wlan0")
 
 def set_qos(on):
     for c in CPUS:
@@ -24,6 +31,10 @@ def set_qos(on):
             with open(f"/sys/devices/system/cpu/cpu{c}/power/pm_qos_resume_latency_us", "w") as f:
                 f.write(LATENCY if on else "0")
         except OSError as e: print(f"displayqos: cpu{c}: {e}", file=sys.stderr)
+    if WIFI_PS and os.path.exists(f"/sys/class/net/{WIFI_IF}"):
+        r = subprocess.run(["iw", "dev", WIFI_IF, "set", "power_save", "off" if on else "on"],
+                           capture_output=True, text=True)
+        if r.returncode: print(f"displayqos: {WIFI_IF} power_save: {r.stderr.strip()}", file=sys.stderr)
 
 def display_state():
     r = subprocess.run(["dbus-send", "--system", "--print-reply", "--dest=com.nokia.mce", "/com/nokia/mce/request",
@@ -38,7 +49,7 @@ def main():
         set_qos(False); mon.terminate(); sys.exit(0)
     signal.signal(signal.SIGTERM, stop); signal.signal(signal.SIGINT, stop)
     state = display_state(); set_qos(state == "on")
-    print(f"displayqos: cpus {CPUS} {LATENCY} us while the display is on; now {state}", flush=True)
+    print(f"displayqos: cpus {CPUS} {LATENCY} us{', Wi-Fi power save off' if WIFI_PS else ''} while the display is on; now {state}", flush=True)
     expect = False    # dbus-monitor also prints its own NameAcquired/NameLost signals with strings
     for line in mon.stdout:
         line = line.strip()
