@@ -14,8 +14,8 @@
 /etc/pulse/default_sailfish.pa.d/droid.pa
 # hybris sensor adaptors (the SSC adaptors are configured in sensord.conf.d)
 /etc/sensorfw/primaryuse.conf
-# locks the screen rotation angle at 0 (the keyboard slide rotates to landscape)
-/etc/dconf/db/vendor.d/screen-rotation.txt
+# Keep the template's 0° default for the portrait-native panel, but omit its lock.
+# The keyboard slider controls /lipstick/orientationLock separately.
 /etc/dconf/db/vendor.d/locks/screen-rotation.txt
 # Android memory reclaim and droid-hal-init leftovers
 /usr/bin/droid/droid-reclaim-memory.sh
